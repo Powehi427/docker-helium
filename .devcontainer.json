@@ -1,0 +1,16 @@
+{
+  "name": "Helium Browser",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postStartCommand": "docker compose up -d",
+  "forwardPorts": [3000, 3001],
+  "portsAttributes": {
+    "3001": {
+      "label": "Helium HTTPS",
+      "protocol": "https",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}

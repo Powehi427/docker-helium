@@ -1,0 +1,18 @@
+services:
+  helium:
+    image: lscr.io/linuxserver/helium:latest
+    container_name: helium
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+      - SELKIES_USE_BROWSER_CURSORS=true
+    volumes:
+      - ./helium-config:/config
+    ports:
+      - 3000:3000
+      - 3001:3001
+    shm_size: "4gb"
+    restart: unless-stopped
